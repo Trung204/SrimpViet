@@ -1,0 +1,9 @@
+{
+  "name":"srimpviet",
+  "version":"3.3.0",
+  "description":"Hồ tép SrimpViet",
+  "productName":"SrimpViet",
+  "main":"main.js",
+  "private":true,
+  "devDependencies":{"electron":"45.8.2"}
+}

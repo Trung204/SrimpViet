@@ -1,0 +1,55 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071e22"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SrimpViet 3D · Trại tép</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="art/icon192.png"><link rel="icon" href="art/icon192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="reef" aria-hidden="true"></canvas>
+<canvas id="world" aria-label="Hồ tép. Chạm vào tép để theo dõi, chạm nền để thả cám."></canvas>
+<div id="shade"></div>
+<main id="hud">
+ <div id="corner">
+ <header><span id="brand"><span id="logo"></span>Srimp<span>Viet</span></span>
+ <button id="tanks" data-act="tanks" aria-label="Chuyển hồ"><span id="tankTitle">Hồ Rêu</span><i data-icon="down"></i></button></header>
+ <button id="water" class="glass" data-act="tests" aria-label="Đo nước và xem kết quả gần nhất">
+  <span id="stability"><i class="glow"></i><b id="stable">Nước ổn định</b><i data-icon="right"></i></span>
+  <span><i data-icon="thermo"></i>Nhiệt độ<b id="temp">23 °C</b></span>
+  <span><i data-icon="drop"></i>pH<b id="ph">6,2</b></span>
+  <span><i data-icon="waves"></i>TDS<b id="tds">112 ppm</b></span>
+ </button></div>
+ <aside id="tools">
+  <button id="wallet" class="glass" data-act="shop" aria-label="Số dư và cửa hàng"><i data-icon="coin"></i><b class="money">2.500.000 đ</b></button>
+  <div id="timebar" class="glass">
+   <button data-act="time" id="clock"><i data-icon="sun"></i><span id="date"></span><b id="time"></b></button>
+   <button id="jump" data-act="skip" title="Qua 1 ngày" aria-label="Qua 1 ngày">+1 ngày</button>
+   <button id="pause" data-act="pause" aria-label="Tạm dừng"></button>
+   <button id="speed" data-act="time" aria-label="Tốc độ thời gian"><i data-icon="fast"></i><b id="mult"></b></button>
+  </div>
+  <button class="circle glass" data-act="settings" aria-label="Cài đặt" title="Cài đặt"><i data-icon="gear"></i></button>
+ </aside>
+ <div id="actions"><button class="glass" id="angles" data-act="views" hidden aria-label="Đổi góc nhìn 3D"><i data-icon="eye"></i><span>Ngắm đàn</span><i data-icon="down"></i></button>
+ <button class="glass" id="quests" data-act="quests"><i data-icon="badge"></i><span>Thử thách</span><b id="level">1</b></button></div>
+ <div id="rail">
+  <div id="zoomers" class="glass"><button data-act="in" aria-label="Phóng to" title="Phóng to"><i data-icon="plus"></i></button><button data-act="out" aria-label="Thu nhỏ" title="Thu nhỏ"><i data-icon="minus"></i></button></div>
+  <button class="circle glass" data-act="camera" aria-label="Chụp ảnh" title="Chụp ảnh"><i data-icon="camera"></i></button>
+  <button class="circle glass" data-act="hide" aria-label="Ẩn giao diện" title="Ẩn giao diện (H)"><i data-icon="eye"></i></button>
+ </div>
+ <div id="track" class="glass" hidden><button data-act="detail"><i data-icon="focus"></i><span><b id="petname"></b><small id="doing"></small></span></button><button data-act="next" aria-label="Tép tiếp theo"><i data-icon="next"></i></button><button data-act="wide" aria-label="Toàn cảnh"><i data-icon="close"></i></button></div>
+ <button class="glass" id="wide" data-act="wide" hidden><i data-icon="focus"></i>Toàn cảnh</button>
+ <nav class="glass" id="dock" aria-label="Chăm sóc hồ">
+  <button data-act="pets"><i data-icon="shrimp"></i>Đàn tép</button>
+  <button data-act="care"><i data-icon="plant"></i>Chăm hồ</button>
+  <button data-act="feed" id="feed"><i data-icon="feed"></i>Cho ăn</button>
+  <button data-act="shop"><i data-icon="shop"></i>Cửa hàng</button>
+  <button data-act="diary" id="journal"><i data-icon="book"></i>Nhật ký</button>
+ </nav>
+</main>
+<canvas hidden id="implement"></canvas><div hidden id="toolBar" class="glass"></div><div id="bench" hidden></div><div id="studio" hidden></div><div id="home" hidden></div><div id="modal" hidden><section class="glass" id="panel" role="dialog" aria-modal="true" aria-labelledby="title">
+ <header><div><small id="eyebrow"></small><h2 id="title"></h2></div><button data-act="close" class="circle" aria-label="Đóng"><i data-icon="close"></i></button></header>
+ <div id="content"></div></section></div>
+<div id="toast" class="glass" role="status"></div>
+<div id="loading"><div class="loading">Srimp<span>Viet</span></div><small>Đang chuẩn bị hồ tép…</small></div>
+<script src="icons.js"></script><script src="shrimp.js"></script><script src="life.js"></script><script src="world.js"></script><script src="seasons.js"></script><script src="reef.js"></script><script src="scene.js"></script><script src="journey.js"></script><script src="studio.js"></script><script src="lab.js"></script><script src="nursery.js"></script><script src="farm.js"></script><script src="app.js"></script>
+</body></html>

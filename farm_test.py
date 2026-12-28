@@ -1,0 +1,50 @@
+import os,shutil
+from playwright.sync_api import sync_playwright
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=shutil.which('chromium'),args=['--disable-webgl','--no-sandbox'])
+ p=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,service_workers='block')
+ errors=[]
+ p.on('pageerror',lambda e:(errors.append(str(e)),print('ERR',e)))
+ p.set_default_timeout(85000)
+ p.add_init_script("let raf=requestAnimationFrame;window.requestAnimationFrame=f=>f.name==='loop'?1:raf(f)")
+ p.goto(os.getenv('GAME_URL','http://127.0.0.1:3713/'))
+ E=p.evaluate
+ ready="typeof loaded!=='undefined'&&loaded"
+ p.wait_for_function(ready)
+ E("""()=>{let q=pool();game.draft=null;panelExit();Object.assign(q,{filter:2,family:0,tds:122,temp:22,ph:6.1,layout:{...blank(),water:100},nextEvent:99999999});
+ for(let j=0;j<3;j++) createPet(q,0,700+130*j,1,1.1,j===0?13:0,{female:j===1,age:51});
+ roomView(false);camera(2);sizeScene();game.paused=true;pairWith(q.all[1],q.all[0]);closePanel();progress(20*DAY)}""")
+ print('F1',E("pool().all.map(o=>[o.gen,o.sick,o.alleles])"))
+ assert E("pool().all.length===6&&pool().all[3].alleles[1]===13&&pool().all.slice(3).filter(o=>o.female).length===1")
+ E("pool().dirt=0;for(let j=0;j<5;j++){progress(7*DAY);pool().dirt=0};pool().dirt=0;pairWith(pool().all[3],pool().all[4]);closePanel();progress(20*DAY)")
+ print('F2',E("pool().all.map(o=>o.gen)"))
+ assert E('pool().all[8].gen===2')
+ E("""()=>{let q=pool(),o=q.all[0];q.dirt=0;q.tds=237;o.molt=game.minutes+50;progress(60);q.tds=125;action('isolate-'+o.id)}""")
+ assert E("pool().all[0].sick===1&&pool().all[0].isolated")
+ E("action('cure-1');action('release-1');closePanel();progress(DAY)")
+ assert E("pool().husks.length&&!pool().all[0].sick")
+ E("for(let k=2;k<=5;k++){sick(pool(),pool().all[0],k);action('isolate-1');action('cure-1');action('release-1')}closePanel();action('care');action('net');camera(10);paintTool()")
+ x,y=E("petXY(pool().all[1])")
+ print('net',x,y)
+ p.mouse.move(x,y);p.mouse.down();p.wait_for_timeout(460);p.mouse.up()
+ assert E("modal==='netcard'")
+ E("closePanel();action('hose');careState(pool()).debris=[{x:0,z:6}];paintTool()")
+ p.mouse.click(*E('targetXY({x:0,z:6})'))
+ assert E('!pool().farm.debris.length')
+ E("action('stow');action('refill');action('slow');closePanel();action('tanks');action('setup')")
+ assert E('rack().capacity===2')
+ E("action('setup')")
+ assert E('game.draft.index===1')
+ E("""()=>{const d=game.draft;d.water=100;d.grid.fill(1);d.items=[9,24,42].map(id=>({id}));d.soil=1;d.days=15;d.tests={probe:15,0:15,1:15,2:15};mountDraft();operate('breed');operate('fish0');action('tanks');action('swap-0');action('swap-1');save()}""")
+ assert E("rack().slots[0]===1&&!game.draft")
+ p.reload();p.wait_for_function(ready)
+ assert E("rack().slots[0]===1&&pools[0].all[8].gen===2")
+ E("action('relocate-0');action('tank-0');netCard(pool().all[0]);action('relocate-1')")
+ assert E("pools[1].all.length===2")
+ E("pool().all[0].age=600;progress(DAY)")
+ assert E("pool().farm.lost>0")
+ E("pool().dirt=70;pool().nextEvent=game.minutes+100*DAY;game.paused=false;game.off=1;catchUp(Date.now()-60*DAY*1000)")
+ assert E("pool().all.some(o=>o.sick)&&game.returnVisit.elapsed<60*DAY")
+ assert not errors,errors
+ print("PASS lifecycle, two generations, treatment, manual net and siphon, rack, transfer, reload")
+ b.close()

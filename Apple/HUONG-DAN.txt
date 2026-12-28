@@ -1,0 +1,16 @@
+SRIMPVIET 3D  ·  BẢN 3.3.0 CHO iPHONE & iPAD
+
+Mã nguồn dùng SwiftUI và WKWebView, yêu cầu iOS hoặc iPadOS 16 trở lên. Game.html chứa toàn bộ cảnh WebGL 2, mô phỏng C++ biên dịch sang WebAssembly, phông chữ và âm thanh. Game không cần tải dữ liệu từ máy chủ.
+
+CÀI TỪ XCODE
+1. Giải nén trên máy Mac có Xcode tương thích với phiên bản iOS của máy bạn.
+2. Mở SrimpViet.xcodeproj. Chọn đích SrimpViet, mở Signing & Capabilities.
+3. Chọn tài khoản của bạn ở Team, bật Automatically manage signing và đổi Bundle Identifier thành mã riêng của bạn.
+4. Kết nối thiết bị, chọn thiết bị trong Xcode. Làm theo hướng dẫn tin cậy máy tính và bật Developer Mode trên iPhone nếu được yêu cầu.
+5. Bấm ⌘R để biên dịch, ký và chạy. Bản ký bằng Personal Team có hạn sử dụng. Bạn có thể cần chạy lại từ Xcode khi hết hạn.
+
+CHƠI THỬ
+Kéo một ngón để đổi góc, chụm hoặc mở hai ngón để thu phóng. Chọn biểu tượng góc nhìn ở góc dưới trái, rồi chọn Theo tép để camera đi cùng cá thể. Chọn góc mặt nước rồi chạm để tạo gợn. Chạm biểu tượng loa để bật hoặc tắt âm thanh.
+
+PHẠM VI
+Game.html có cả chế độ Gây đàn và Tự do. Mỗi chế độ có bản lưu riêng trên máy. Xóa ứng dụng có thể làm mất tiến độ. Đây là dự án SwiftUI chạy nội dung WebGL 2 bằng WKWebView. Đã kiểm tra cấu trúc dự án và chạy tệp HTML trong WebKit trên Linux. Chưa biên dịch bằng Xcode, chưa ký IPA hay kiểm tra trên thiết bị Apple thật.
